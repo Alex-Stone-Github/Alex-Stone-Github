@@ -9,7 +9,7 @@
     defaultBranch = main
 
 [credential]
-    helper = libsecret
+    helper = store
 
 [credential "https://github.com"]
     username = "Alex-Stone-Github"
