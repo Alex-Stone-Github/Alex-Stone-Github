@@ -23,6 +23,28 @@ vim.lsp.config("ts_ls", {
 })
 vim.lsp.enable("ts_ls")
 
+-- Pyright config
+vim.lsp.config("pyright", {
+    cmd = { "pyright-langserver", "--stdio" },
+    filetypes = { "python" },
+    root_markers = { 
+        "pyproject.toml",
+        "setup.py",
+        "requirements.txt",
+        ".git",
+    },
+    settings = {
+        python = {
+            analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                diagnosticMode = "openFilesOnly",
+            },
+        },
+    },
+})
+vim.lsp.enable("pyright")
+
 -- Clangd config
 vim.lsp.config("clangd", {
     cmd = {
