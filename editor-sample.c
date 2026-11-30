@@ -23,8 +23,9 @@ int main() {
 		printf("Hello, World!\n");
 	}
 	for (int i = 0; i < 30; i ++) {
-		printf("Hello, World!\n");
+		printf("Hello, World! %d\n", i);
 	}
+
 
 	// I can make a recursive call
 	main();
