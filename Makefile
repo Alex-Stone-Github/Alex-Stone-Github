@@ -1,10 +1,15 @@
-.PHONY: install install-all install-neovim-config install-zsh-config install-nerdfont-proto install-emacs-config install-alacritty-config noop
+.PHONY: install install-all install-neovim-config install-zsh-config install-nerdfont-proto install-emacs-config install-alacritty-config noop install-git-config
 
 noop:
 
-install: install-neovim-config install-zsh-config install-tmux-config
+install: install-neovim-config install-zsh-config install-tmux-config install-git-config
 
 install-all: install install-emacs-config install-alacritty-config
+
+install-git-config:
+	@echo "Installing git configuration!"
+	@cp git/.gitconfig ~/.gitconfig
+	@echo "Installed git configuration!"
 
 install-neovim-config:
 	@echo "Installing neovim configuration!"

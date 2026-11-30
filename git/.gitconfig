@@ -1,0 +1,15 @@
+[user]
+    name = "Alex Stone"
+    email = "alex@://github.com"
+
+[core]
+    editor = nvim
+
+[init]
+    defaultBranch = main
+
+[credential]
+    helper = libsecret
+
+[credential "https://github.com"]
+    username = "Alex-Stone-Github"
