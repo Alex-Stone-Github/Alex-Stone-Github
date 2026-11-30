@@ -19,3 +19,7 @@ checkout the following:
 3. Run the install command, either `make install` to install in a
    terminal only environ or `make install-all` for a full config including
    emacs and alacritty and fonts
+
+# Git Config
+
+The git config is for my personal account and will obviously not work for you
