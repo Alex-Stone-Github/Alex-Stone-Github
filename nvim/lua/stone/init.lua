@@ -15,6 +15,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.incsearch = true
 vim.opt.colorcolumn = "80"
+vim.opt.clipboard = "unnamedplus"
 vim.cmd.colorscheme("retrobox")
 
 -- Plugin loading
