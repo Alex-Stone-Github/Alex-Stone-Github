@@ -27,12 +27,23 @@ vim.pack.add({
     -- Git integration
     "https://github.com/nvim-mini/mini-git",
 
+    -- Status line
+    "https://github.com/nvim-mini/mini.statusline",
+    -- Sidebar fileexplorer
+    {
+        src = "https://github.com/nvim-neo-tree/neo-tree.nvim",
+        version = vim.version.range("3"),
+    },
+    "https://github.com/nvim-lua/plenary.nvim",
+    "https://github.com/MunifTanjim/nui.nvim",
+
     -- Greeter application for MRU files
     "https://github.com/goolord/alpha-nvim",
     "https://github.com/nvim-mini/mini.icons", -- icons
 })
 -- Plugin configuration
 require("mini.git").setup()
+require("mini.statusline").setup()
 
 local alpha = require("alpha")
 local dashboard = require("alpha.themes.startify")
