@@ -93,6 +93,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
         })
     end,
 })
+vim.o.updatetime = 250
+vim.api.nvim_create_autocmd("CursorHold", {
+    callback = function()
+        vim.diagnostic.open_float(nil, {
+            focus = false,
+            scope = "cursor",
+        })
+    end,
+})
+
 vim.keymap.set("i", "<CR>", function()
     if vim.fn.pumvisible() == 1 then
         local info = vim.fn.complete_info({ "selected" })

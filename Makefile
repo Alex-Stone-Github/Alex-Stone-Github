@@ -9,7 +9,7 @@ install-all: install install-emacs-config install-alacritty-config
 install-neovim-config:
 	@echo "Installing neovim configuration!"
 	@-mkdir ~/.config/nvim
-	@cp nvim/* ~/.config/nvim
+	@cp nvim/* ~/.config/nvim -r
 	@echo "Installed neovim configuration!"
 
 install-zsh-config:
