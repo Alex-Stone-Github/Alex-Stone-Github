@@ -47,6 +47,24 @@ vim.lsp.config("clangd", {
 })
 vim.lsp.enable("clangd")
 
+-- Rust stuff
+vim.lsp.config("rust-analyzer", {
+    cmd = { "rust-analyzer" },
+    filetypes = { "rust" },
+    root_markers = { "Cargo.toml", ".git" },
+    settings = {
+        ["rust-analyzer"] = {
+            cargo = {
+                allFeatures = true,
+            },
+            check = {
+                command = "clippy",
+            },
+        },
+    },
+})
+vim.lsp.enable("rust-analyzer")
+
 
 -- Overall popup triggering and config
 vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
