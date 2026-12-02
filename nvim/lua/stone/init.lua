@@ -20,59 +20,61 @@ vim.cmd.colorscheme("retrobox")
 
 -- Plugin loading
 vim.pack.add({
-    -- Fuzzy file search
-    "https://github.com/ibhagwan/fzf-lua",
-
     -- Oil file manager(dired)
     "https://github.com/stevearc/oil.nvim",
+
+    -- Fzf lua
+    "https://github.com/ibhagwan/fzf-lua",
 
     -- Git integration
     "https://github.com/nvim-mini/mini-git",
 
     -- Status line
-    "https://github.com/nvim-mini/mini.statusline",
-    -- Sidebar fileexplorer
-    {
-        src = "https://github.com/nvim-neo-tree/neo-tree.nvim",
-        version = vim.version.range("3"),
-    },
-    "https://github.com/nvim-lua/plenary.nvim",
-    "https://github.com/MunifTanjim/nui.nvim",
-
-    -- Greeter application for MRU files
-    "https://github.com/goolord/alpha-nvim",
-    "https://github.com/nvim-mini/mini.icons", -- icons
+    "https://github.com/nvim-lualine/lualine.nvim",
+    "https://github.com/nvim-tree/nvim-web-devicons",
 })
+
 -- Plugin configuration
-require("mini.git").setup()
-require("mini.statusline").setup()
-
-local alpha = require("alpha")
-local dashboard = require("alpha.themes.startify")
-alpha.setup(dashboard.config)
-
-require("oil").setup()
-
 local fzf = require("fzf-lua")
 fzf.setup({
-    "telescope",
-    winopts = {
-        height = 0.85,
-        width = 0.85,
-        row = 0.50,
-        col = 0.50,
-        preview = {
-            layout = "horizontal",
-            horizontal = "right:55%",
-        }
+    "ivy",
+    fzf_colors = true,
+})
+require("mini.git").setup()
+require("lualine").setup({
+    options = {
+        theme = "gruvbox",
+        icons_enabled = true,
     },
+})
+
+require("oil").setup({
+    columns = {
+        "permissions",
+        "size",
+        "mtime",
+        "icon",
+    },
+    view_options = {
+        show_hidden = true,
+        is_always_hidden = function(name, bufnr)
+            return name == ".."
+        end,
+        sort = {
+            { "type", "asc" },
+            { "name", "asc" },
+        },
+    }
 })
 
 -- Alex Stone custom keymaps(excluding lsp navigation) 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.keymap.set("n", "<leader>ff", fzf.files, {
-    desc = "Find local files",
+vim.keymap.set("n", "<leader>f", fzf.files, {
+    desc = "Fuzzy find files",
+})
+vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>", {
+    desc = "Open oil explorer",
 })
 
 -- Notify the user the config loaded successfully

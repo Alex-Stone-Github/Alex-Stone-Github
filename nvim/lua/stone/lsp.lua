@@ -1,3 +1,24 @@
+-- Lua langserver
+vim.lsp.config("lua_ls", {
+    cmd = {
+        "lua-language-server", 
+    },
+    filetypes = {
+        "lua",
+    },
+    root_markers = {
+        ".git",
+        ".luarc.jsonc",
+    },
+    settings = {
+        Lua = {
+            runtime = { version = "LuaJIT" },
+            diagnostics = { globals = { "vim" } },
+        },
+    },
+})
+vim.lsp.enable("lua_ls")
+
 -- Typescript / Javascript config
 local npm_path = vim.fn.system("npm root -g")
 local tsserver_path = npm_path .. "typescript/lib/"
@@ -44,6 +65,18 @@ vim.lsp.config("pyright", {
     },
 })
 vim.lsp.enable("pyright")
+
+vim.lsp.config("zls", {
+    cmd = { "zls" },
+    filetypes = { "zig" },
+    root_markers = { "build.zig" },
+    settings = {
+        zls = {
+            enable_build_on_save = true,
+        },
+    },
+})
+vim.lsp.enable("zls")
 
 -- Clangd config
 vim.lsp.config("clangd", {
