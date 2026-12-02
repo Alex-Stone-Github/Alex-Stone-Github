@@ -70,7 +70,7 @@ require("oil").setup({
 -- Alex Stone custom keymaps(excluding lsp navigation) 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.keymap.set("n", "<leader>f", fzf.files, {
+vim.keymap.set("n", "<leader>ff", fzf.files, {
     desc = "Fuzzy find files",
 })
 vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>", {
